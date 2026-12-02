@@ -11,13 +11,14 @@ jobs:
     steps:
       - name: Checkout código
         uses: actions/checkout@v4
+    
       - name: Diagnóstico (temporário)
         run: |
           echo "Tamanho do username: ${#DOCKER_USERNAME}"
-          echo "Tamanho do password=[REDACTED_PASSWORD]
+          echo "Tamanho do password: ${#DOCKER_PASSWORD}"
         env:
           DOCKER_USERNAME: ${{ secrets.DOCKER_USERNAME }}
-          DOCKER_PASSWORD: ${REDACTED_PASSWORD} secrets.DOCKER_PASSWORD }}
+          DOCKER_PASSWORD: ${{ secrets.DOCKER_PASSWORD }}
       - name: Login no Docker Hub
         uses: docker/login-action@v3
         with:
